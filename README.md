@@ -78,6 +78,22 @@ If the target machine already has the .NET 9 Windows Desktop Runtime installed, 
 
 The self-contained build above remains the recommended default for fully portable distribution; the framework-dependent build is an opt-in smaller alternative.
 
+### GitHub tag releases
+
+GitHub Actions can build both release targets and create a GitHub Release automatically.
+
+- Push a version tag like `v0.1.0`
+- Workflow: [.github/workflows/release.yml](.github/workflows/release.yml)
+- Trigger: `push` tags matching `v*`
+- Release assets produced:
+  - `FileSearchWin-<tag>-win-x64-self-contained.zip`
+  - `FileSearchWin-<tag>-win-x64-framework-dependent.zip`
+
+Example commands:
+
+- `git tag v0.1.0`
+- `git push origin v0.1.0`
+
 ## Automated validation
 
 FileSearchWin now has an automated test project for the search engine in [tests/FileSearchWin.Tests](tests/FileSearchWin.Tests).
@@ -119,3 +135,7 @@ Core controls for v1:
 ## Development status
 
 The repository now contains an initial C# / WPF MVP scaffold.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
