@@ -1,0 +1,28 @@
+# .NET build output
+bin/
+obj/
+publish/
+
+# Editors and OS files
+.vscode/*
+!.vscode/tasks.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# User-specific Visual Studio / Rider files
+*.user
+*.suo
+*.userosscache
+*.rsuser

@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Release: build test publish",
+      "type": "shell",
+      "command": "dotnet build FileSearchWin.sln -c Release; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; dotnet test FileSearchWin.sln -c Release --no-build; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; dotnet publish src/FileSearchWin/FileSearchWin.csproj -c Release -r win-x64 --self-contained true /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true /p:DebugSymbols=false /p:DebugType=None -o publish/win-x64",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Release: build test publish (framework-dependent)",
+      "type": "shell",
+      "command": "dotnet build FileSearchWin.sln -c Release; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; dotnet test FileSearchWin.sln -c Release --no-build; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; dotnet publish src/FileSearchWin/FileSearchWin.csproj -c Release /p:SelfContained=false /p:PublishSingleFile=true /p:DebugSymbols=false /p:DebugType=None -o publish/win-x64-fd",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+﻿<Window x:Class="FileSearchWin.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="FileSearchWin"
+    Icon="Assets/FileSearchWin.ico"
+    Background="{DynamicResource WindowBackgroundBrush}"
+    Height="860"
+    Width="1380"
+    MinHeight="700"
+    MinWidth="980">
+    <Grid Margin="16" Background="{DynamicResource WindowBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="10" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Padding="16"
+            Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource SectionBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.ColumnSpan="4">
+                    <TextBlock FontSize="24" FontWeight="SemiBold" Text="FileSearchWin" />
+                    <TextBlock Margin="0,4,0,0"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               Text="Portable Windows file name and content search." />
+                </StackPanel>
+
+                <TextBlock Grid.Row="2"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           Text="Search for:" />
+                <TextBox x:Name="QueryTextBox"
+                         Grid.Row="2"
+                         Grid.Column="2"
+                         Margin="0"
+                         Padding="10,6"
+                         VerticalContentAlignment="Center"
+                         FontSize="14" />
+
+                <TextBlock Grid.Row="4"
+                           Grid.Column="0"
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           Text="In folder:" />
+                <TextBox x:Name="FolderTextBox"
+                         Grid.Row="4"
+                         Grid.Column="2"
+                         Padding="10,6"
+                         VerticalContentAlignment="Center"
+                         FontSize="14" />
+                <Button x:Name="BrowseFolderButton"
+                    Grid.Row="4"
+                    Grid.Column="3"
+                        Margin="12,0,0,0"
+                        Padding="14,6"
+                        Click="BrowseFolder_Click"
+                        Content="Browse..." />
+
+                <WrapPanel Grid.Row="6"
+                           Grid.ColumnSpan="3"
+                           VerticalAlignment="Center"
+                           ItemHeight="28">
+                    <CheckBox x:Name="SearchNamesCheckBox"
+                              Margin="0,0,14,8"
+                              IsChecked="True"
+                              ToolTip="Match the search text against file names and full paths."
+                              Content="File names / paths" />
+                    <CheckBox x:Name="SearchContentsCheckBox"
+                              Margin="0,0,14,8"
+                              IsChecked="True"
+                              ToolTip="Search inside file contents as well as file names."
+                              Content="File contents" />
+                    <CheckBox x:Name="CaseSensitiveCheckBox"
+                              Margin="0,0,14,8"
+                              ToolTip="Treat uppercase and lowercase letters as different when matching."
+                              Content="Case sensitive" />
+                    <CheckBox x:Name="UseRegexCheckBox"
+                              Margin="0,0,14,8"
+                              ToolTip="Interpret the search text as a regular expression pattern instead of plain text."
+                              Content="Use regex" />
+                    <CheckBox x:Name="SearchBinaryCheckBox"
+                              Margin="0,0,14,8"
+                              ToolTip="Include binary files when searching file contents."
+                              Content="Search binary files" />
+                    <CheckBox x:Name="FuzzyNamesCheckBox"
+                              Margin="0,0,14,8"
+                              ToolTip="Allow approximate matches for file names and paths when the text is not exact."
+                              Content="Fuzzy name/path match" />
+                </WrapPanel>
+
+                <StackPanel Grid.Row="6"
+                            Grid.Column="3"
+                            Margin="12,0,0,0"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right">
+                    <Button x:Name="SearchButton"
+                            Width="96"
+                            Margin="0,0,8,0"
+                            Padding="14,6"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            IsDefault="True"
+                            Click="SearchButton_Click"
+                            Content="Search" />
+                    <Button x:Name="StopButton"
+                            Width="96"
+                            Padding="14,6"
+                            IsEnabled="False"
+                            Click="StopButton_Click"
+                            Content="Stop" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.3*" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="1.1*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Padding="0"
+                    Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource SectionBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="14,12,14,8">
+                        <TextBlock DockPanel.Dock="Left"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Text="Results" />
+                        <TextBlock HorizontalAlignment="Right"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   Text="{Binding ResultsSummary}" />
+                    </DockPanel>
+
+                    <ListView x:Name="ResultsListView"
+                              Grid.Row="1"
+                              Margin="10,0,10,10"
+                              ItemsSource="{Binding Results}"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              ScrollViewer.VerticalScrollBarVisibility="Auto"
+                              SelectionChanged="ResultsListView_SelectionChanged"
+                              PreviewMouseWheel="ResultsListView_PreviewMouseWheel"
+                              MouseDoubleClick="ResultsListView_MouseDoubleClick">
+                        <ListView.View>
+                            <GridView AllowsColumnReorder="False">
+                                <GridViewColumn Width="80" DisplayMemberBinding="{Binding Kind}" Header="Type" />
+                                <GridViewColumn Width="510" DisplayMemberBinding="{Binding FilePath}" Header="Path" />
+                                <GridViewColumn Width="340" DisplayMemberBinding="{Binding Preview}" Header="Preview" />
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2"
+                    Padding="16"
+                    Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource SectionBorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="10" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="8" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="16" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="16" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" FontSize="18" FontWeight="SemiBold" Text="Preview" />
+
+                    <TextBlock Grid.Row="2"
+                               x:Name="SelectedKindTextBlock"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentBrush}"
+                               Text="Select a result" />
+
+                    <TextBlock Grid.Row="4"
+                               x:Name="SelectedPathTextBlock"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               TextWrapping="Wrap"
+                               Text="Pick a result to see its details here." />
+
+                    <Border Grid.Row="6"
+                            Padding="10"
+                            Background="{DynamicResource SurfaceAltBrush}"
+                            BorderBrush="{DynamicResource ControlBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <TextBlock x:Name="SelectedPreviewTextBlock"
+                                   TextWrapping="Wrap"
+                                   FontFamily="Consolas"
+                                   FontSize="13"
+                                   Text="No preview available." />
+                    </Border>
+
+                    <StackPanel Grid.Row="9" Orientation="Horizontal">
+                        <Button x:Name="OpenFileButton"
+                                Width="110"
+                                Margin="0,0,8,0"
+                                Padding="12,6"
+                                IsEnabled="False"
+                                Click="OpenFileButton_Click"
+                                Content="Open file" />
+                        <Button x:Name="OpenFolderButton"
+                                Width="130"
+                                Padding="12,6"
+                                IsEnabled="False"
+                                Click="OpenFolderButton_Click"
+                                Content="Open folder" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="4"
+                Padding="12,10"
+            Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource SectionBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="10">
+            <DockPanel LastChildFill="True">
+                <TextBlock DockPanel.Dock="Left"
+                           Margin="0,0,16,0"
+                           FontWeight="SemiBold"
+                           Text="Status:" />
+                <TextBlock DockPanel.Dock="Left"
+                           Margin="0,0,18,0"
+                           Text="{Binding StatusText}" />
+                <TextBlock Foreground="{DynamicResource SecondaryTextBrush}" Text="{Binding FooterText}" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>
